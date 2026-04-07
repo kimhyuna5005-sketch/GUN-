@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNU 환경산림과학부 진로 포털</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 900: '#14532d' },
+                        secondary: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
+                        policy: { 50: '#faf5ff', 100: '#f3e8ff', 500: '#a855f7', 600: '#9333ea', 700: '#7e22ce' },
+                        surface: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1' },
+                        text: { main: '#0f172a', sub: '#475569', light: '#64748b' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #0f172a; -webkit-font-smoothing: antialiased; letter-spacing: -0.02em; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+
+        .web-card { background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; transition: all 0.2s ease; cursor: pointer; }
+        .web-card:hover { border-color: #cbd5e1; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); transform: translateY(-2px); }
+
+        .nav-tab { padding: 12px 24px; font-weight: 600; color: #64748b; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+        .nav-tab:hover { color: #0f172a; }
+        .nav-tab.active { color: #16a34a; border-bottom-color: #16a34a; }
+        .nav-tab.active-blue { color: #2563eb; border-bottom-color: #2563eb; }
+
+        .timeline-container { position: relative; padding-left: 2rem; }
+        .timeline-container::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 0; width: 2px; background-color: #e2e8f0; }
+        .timeline-item { position: relative; margin-bottom: 3rem; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot { position: absolute; left: -2rem; top: 6px; width: 14px; height: 14px; border-radius: 50%; background-color: #ffffff; border: 3px solid #cbd5e1; z-index: 10; }
+
+        .skill-bar-fill { transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); width: 0%; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .policy-badge { cursor: pointer; transition: all 0.2s; }
+        .policy-badge:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-surface-200 sticky top-0 z-40 bg-opacity-90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="#" onclick="switchNav('home')" class="flex items-center gap-2">
+                    <span class="w-8 h-8 bg-text-main text-white rounded flex items-center justify-center font-bold text-lg">G</span>
+                    <span class="text-lg font-extrabold tracking-tight text-text-main">진로포털</span>
+                </a>
+                <nav class="hidden md:flex gap-6 text-[15px] font-semibold text-text-sub">
+                    <a href="#" id="nav-home" onclick="switchNav('home')" class="nav-link text-text-main font-extrabold">커리어 맵</a>
+                    <a href="#" id="nav-guide" onclick="switchNav('guide')" class="nav-link hover:text-text-main transition-colors">전공 가이드</a>
+                    <a href="#" id="nav-portfolio" onclick="switchNav('portfolio')" class="nav-link hover:text-text-main transition-colors">포트폴리오 갤러리</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10 min-h-screen">
+        
+        <!-- ==================== HOME VIEW ==================== -->
+        <div id="view-home" class="space-y-12 animate-fade-in">
+            <section class="py-8 md:py-12 border-b border-surface-200">
+                <span class="inline-block px-3 py-1 bg-surface-100 text-text-sub font-bold text-xs rounded-full mb-4 border border-surface-200">환경산림과학부 진로 가이드</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-text-main tracking-tight leading-[1.2] mb-6">
+                    기후 위기와 AI 시대,<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600">당신의 4년이 전문가를 만듭니다.</span>
+                </h1>
+                <p class="text-lg text-text-sub max-w-3xl leading-relaxed">
+                    현장 실무에 강한 <strong>'산림환경자원학'</strong>과 첨단 데이터/AI 융합을 연구하는 <strong>'산림융복합학'</strong>. 전담 멘토가 설계한 총 20개 유망 직업의 '학년별 목표 자격증'과 상세 커리큘럼을 확인하세요.
+                </p>
+            </section>
+
+            <section>
+                <div class="flex border-b border-surface-200 mb-8 overflow-x-auto whitespace-nowrap">
+                    <button id="tab-resource" class="nav-tab active text-lg" onclick="switchMajorTab('resource', this)">🌳 산림환경자원학 전공</button>
+                    <button id="tab-convergence" class="nav-tab text-lg" onclick="switchMajorTab('convergence', this)">🧬 산림융복합학 전공</button>
+                </div>
+                <div id="job-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- ==================== DETAIL VIEW (직업 상세) ==================== -->
+        <div id="view-detail" class="hidden animate-fade-in pb-20">
+            <div class="mb-8">
+                <button onclick="switchNav('home')" class="flex items-center gap-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    직업 목록으로
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <div class="lg:col-span-2 space-y-10">
+                    <div id="detail-header" class="border-b border-surface-200 pb-8"></div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-text-main mb-6 flex items-center gap-2">
+                            <span class="text-3xl">👨‍🏫</span>
+                            선배 멘토가 추천하는 4년 커리큘럼 로드맵
+                        </h3>
+                        <div id="detail-timeline" class="timeline-container mb-10"></div>
+                        
+                        <!-- 연계 정책 섹션 -->
+                        <div id="detail-policy-section" class="hidden bg-policy-50 border border-policy-100 rounded-xl p-6">
+                            <h4 class="text-sm font-bold text-policy-700 mb-4 flex items-center gap-2">
+                                <span>🇰🇷</span> 연계된 국가 인공지능(AI) 행동계획
+                            </h4>
+                            <div id="detail-policy-content"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-surface-50 border border-surface-200 rounded-xl p-6 sticky top-24">
+                        <h3 class="text-lg font-bold text-text-main mb-4">핵심 역량 및 자격증</h3>
+                        <div id="detail-skills" class="space-y-4 mb-6"></div>
+                        <div class="border-t border-surface-200 pt-4">
+                            <h4 class="font-semibold text-sm text-text-sub mb-2">추천 자격증 요약</h4>
+                            <ul id="detail-certs" class="space-y-2"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== POLICY DETAIL VIEW (정책 상세) ==================== -->
+        <div id="view-policy" class="hidden animate-fade-in pb-20 max-w-3xl mx-auto mt-8">
+            <button onclick="document.getElementById('view-detail').classList.remove('hidden'); document.getElementById('view-policy').classList.add('hidden'); window.scrollTo(0,0);" class="flex items-center gap-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors mb-8">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                직업 상세로 돌아가기
+            </button>
+            <div class="bg-white border border-policy-200 rounded-2xl p-8 shadow-sm">
+                <span class="inline-block px-3 py-1 bg-policy-100 text-policy-700 font-bold text-xs rounded-full mb-6">대한민국 인공지능 행동계획 (2026~2028)</span>
+                <h1 id="policy-title" class="text-3xl font-extrabold text-text-main mb-6 leading-tight"></h1>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-lg font-bold text-text-main mb-3 border-b pb-2">📋 정책 개요</h3>
+                        <p id="policy-desc" class="text-text-sub leading-relaxed"></p>
+                    </div>
+                    <div class="bg-surface-50 p-6 rounded-xl border border-surface-200">
+                        <h3 class="text-lg font-bold text-primary-700 mb-3 flex items-center gap-2">
+                            <span>🌲</span> 환경산림분야 적용 방안
+                        </h3>
+                        <p id="policy-apply" class="text-text-sub leading-relaxed font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== GUIDE VIEW (전공 가이드) ==================== -->
+        <div id="view-guide" class="hidden animate-fade-in pb-20 space-y-12">
+            <section class="py-8 md:py-12 border-b border-surface-200">
+                <h1 class="text-4xl font-extrabold text-text-main mb-4">전공 가이드</h1>
+                <p class="text-lg text-text-sub max-w-3xl">환경산림과학부 내 두 전공의 차이점과 교육 목표를 비교해 보세요.</p>
+            </section>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Major 1 -->
+                <div class="bg-primary-50 rounded-2xl p-8 border border-primary-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-sm border border-primary-100">🌳</div>
+                    <h2 class="text-2xl font-bold text-primary-900 mb-4">산림환경자원학 전공</h2>
+                    <p class="text-primary-800 leading-relaxed mb-6 font-medium">전통적인 산림 자원의 조성, 관리, 보전 및 이용에 관한 학문을 다룹니다. 숲을 직접 가꾸고 생태계를 보호하는 현장 중심의 실무 능력을 배양합니다.</p>
+                    <div class="space-y-4">
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-primary-100/50">
+                            <h4 class="text-xs font-bold text-primary-600 mb-2 uppercase tracking-wider">주요 교과목</h4>
+                            <p class="text-sm text-primary-900 font-medium">수목학, 조림학, 산림경영학, 산림보호학, 수목생리학</p>
+                        </div>
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-primary-100/50">
+                            <h4 class="text-xs font-bold text-primary-600 mb-2 uppercase tracking-wider">추천 적성</h4>
+                            <p class="text-sm text-primary-900 font-medium">자연 현장에 있는 것을 좋아하고, 숲 생태계의 보전과 식물에 관심이 많은 학생</p>
+                        </div>
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-primary-100/50">
+                            <h4 class="text-xs font-bold text-primary-600 mb-2 uppercase tracking-wider">진출 분야</h4>
+                            <p class="text-sm text-primary-900 font-medium">산림청, 지자체 녹지직 공무원, 국립공원공단, 나무병원, 산림조합</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Major 2 -->
+                <div class="bg-secondary-50 rounded-2xl p-8 border border-secondary-100 shadow-sm transition-transform hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl mb-6 shadow-sm border border-secondary-100">🧬</div>
+                    <h2 class="text-2xl font-bold text-secondary-900 mb-4">산림융복합학 전공</h2>
+                    <p class="text-secondary-800 leading-relaxed mb-6 font-medium">산림 자원에 IT, AI, 빅데이터 등 첨단 기술을 접목합니다. 디지털 전환 시대의 미래 산림 산업을 이끌어갈 데이터 기반 융합 인재를 양성합니다.</p>
+                    <div class="space-y-4">
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-secondary-100/50">
+                            <h4 class="text-xs font-bold text-secondary-600 mb-2 uppercase tracking-wider">주요 교과목</h4>
+                            <p class="text-sm text-secondary-900 font-medium">산림공간정보분석(GIS), 스마트임업개론, 드론사진측량, 프로그래밍(Python)</p>
+                        </div>
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-secondary-100/50">
+                            <h4 class="text-xs font-bold text-secondary-600 mb-2 uppercase tracking-wider">추천 적성</h4>
+                            <p class="text-sm text-secondary-900 font-medium">컴퓨터 다루는 것을 좋아하며, 데이터를 분석하고 새로운 시스템을 기획하는 데 흥미가 있는 학생</p>
+                        </div>
+                        <div class="bg-white bg-opacity-70 p-4 rounded-xl border border-secondary-100/50">
+                            <h4 class="text-xs font-bold text-secondary-600 mb-2 uppercase tracking-wider">진출 분야</h4>
+                            <p class="text-sm text-secondary-900 font-medium">공간정보 기업, 임업 IT 솔루션 개발사, 데이터 분석 연구원, ESG 컨설팅</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PORTFOLIO LIST VIEW ==================== -->
+        <div id="view-portfolio" class="hidden animate-fade-in pb-20 space-y-12">
+            <section class="py-8 md:py-12 border-b border-surface-200">
+                <span class="inline-block px-3 py-1 bg-surface-100 text-text-sub font-bold text-xs rounded-full mb-4 border border-surface-200">학생 프로젝트 갤러리</span>
+                <h1 class="text-4xl font-extrabold text-text-main mb-4">우수 포트폴리오</h1>
+                <p class="text-lg text-text-sub max-w-3xl">선배들이 기획하고 개발한 6개의 프로젝트 결과물입니다. 카드를 클릭하면 상세한 진행 과정과 비하인드 스토리를 볼 수 있습니다.</p>
+            </section>
+            
+            <div id="portfolio-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolios injected by JS -->
+            </div>
+        </div>
+
+        <!-- ==================== PORTFOLIO DETAIL VIEW ==================== -->
+        <div id="view-portfolio-detail" class="hidden animate-fade-in pb-20 mt-4">
+            <button onclick="switchNav('portfolio')" class="flex items-center gap-2 text-sm font-semibold text-text-light hover:text-text-main transition-colors mb-8">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                갤러리로 돌아가기
+            </button>
+
+            <article class="max-w-4xl mx-auto bg-white rounded-2xl overflow-hidden border border-surface-200 shadow-sm">
+                <div class="h-64 md:h-96 relative w-full bg-surface-200">
+                    <img id="pf-detail-img" src="" alt="Cover" class="w-full h-full object-cover" onerror="this.src='https://dummyimage.com/800x450/cbd5e1/0f172a&text=Image+Not+Found'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <span id="pf-detail-tag" class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md text-white font-bold text-xs rounded-md mb-3 border border-white/30"></span>
+                        <h1 id="pf-detail-title" class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-2"></h1>
+                        <p id="pf-detail-info" class="text-white/80 text-sm font-medium"></p>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-12 space-y-12">
+                    <section>
+                        <h3 class="text-2xl font-bold text-text-main mb-4 flex items-center gap-2">
+                            <span class="text-primary-500">💡</span> 왜 이 프로젝트를 시작했나요?
+                        </h3>
+                        <p id="pf-detail-bg" class="text-text-sub leading-loose text-lg"></p>
+                    </section>
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-text-main mb-4 flex items-center gap-2">
+                            <span class="text-secondary-500">🛠️</span> 과정과 문제 해결 스토리
+                        </h3>
+                        <div class="bg-surface-50 rounded-xl p-6 border border-surface-200">
+                            <p id="pf-detail-story" class="text-text-main leading-loose whitespace-pre-line"></p>
+                        </div>
+                    </section>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <section>
+                            <h4 class="text-lg font-bold text-text-main mb-3">사용된 기술/도구</h4>
+                            <div id="pf-detail-tech" class="flex flex-wrap gap-2"></div>
+                        </section>
+                        <section>
+                            <h4 class="text-lg font-bold text-text-main mb-3">주요 성과 및 배운 점</h4>
+                            <div class="bg-primary-50 p-4 rounded-lg border border-primary-100">
+                                <p id="pf-detail-lesson" class="text-primary-900 font-medium leading-relaxed"></p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <script>
+        // --- DATA ---
+        const policiesData = {
+            'ai-infra': {
+                title: '인공지능 혁신 생태계 조성 및 국가 AI 인프라 구축',
+                desc: '정부의 "대한민국 인공지능 행동계획(2026~2028)"의 핵심 전략으로, 민간과 공공이 활용할 수 있는 대규모 데이터 허브, 컴퓨팅 자원(GPU 등), 전력망을 국가 차원에서 확충하는 계획입니다.',
+                forestApply: '산림청이 보유한 방대한 공공데이터(위성, 기상, 토양 정보 등)를 클라우드 기반의 산림 빅데이터 허브로 개방합니다. 이를 통해 산림 공간정보 분석가와 데이터 과학자들은 풍부한 데이터를 바탕으로 멸종위기종 서식지 분석, 정밀 임업 솔 연 등을 개발할 수 있는 혁신 생태계가 조성됩니다.'
+            },
+            'ai-edge': {
+                title: '초저지연 엣지(Edge) 컴퓨팅 기반 재해 감시망 구축',
+                desc: '행동계획 내 국방 분야의 "전장 환경 실시간 엣지 분석" 개념을 재난·환경 분야에 접목한 기술 정책입니다. 통신이 열악한 오지에서도 현장 단말기에서 실시간으로 데이터를 분석합니다.',
+                forestApply: '산간 오지에서 발생하는 산불이나 산사태 징후를 드론과 IoT 센서가 수집합니다. 데이터를 중앙 서버로 보내는 대신, 현장의 엣지 컴퓨팅 기기가 즉각적으로 AI로 분석하여 위험을 감지합니다. 이는 산불재난특수진화대원과 드론 운용 전문가들이 골든타임을 확보하는 데 결정적인 역할을 합니다.'
+            },
+            'ai-talent': {
+                title: '최정예 고급 인공지능(AI) 인재 양성 및 선순환 생태계',
+                desc: '국방 AI 계약학과, AI 대학원 지정 확대를 통해 학위 과정 중 실무 역량을 키우고, 제대(졸업) 후 민간 테크 기업이나 국가 연구기관으로 진출하도록 돕는 인재 육성 정책입니다.',
+                forestApply: '환경산림과학부 산림융복합학 전공과 같이 산림 도메인 지식과 AI 소프트웨어 역량을 겸비한 융합 인재 양성에 국가적 지원이 확대됩니다. 학생들은 국책 연구 프로젝트(R&D)에 참여하며 실무를 경험하고, 졸업 후 임업 스타트업이나 대기업 ESG 부서, IT 솔루션 기업으로 진출할 수 있는 강력한 트랙이 마련됩니다.'
+            }
+        };
+
+        const jobsData = {
+            resource: [
+                {
+                    id: 'r1', title: '산림경영 지도원', category: '산림청/지자체', desc: '산주와 임업인의 산림 경영을 지도하고, 숲 가꾸기 및 조림 사업을 기획·관리합니다.', icon: '🌲', color: 'primary',
+                    skills: [{ name: '산림경영 계획', percent: 90 }, { name: '임업 기술 지도', percent: 85 }, { name: '관련 법규 이해', percent: 80 }],
+                    certs: ['산림기사', '임업종묘기사', '식물보호기사'],
+                    timeline: [
+                        { year: '1학년', title: '숲의 기본 언어 익히기', cert: '한국사능력검정시험 1급, 컴퓨터활용능력 1급', desc: '👨‍🏫 멘토의 조언: 경상국립대 산림환경자원학 전공의 기초인 <산림환경자원학개론>과 <수목학> 수강을 강력 추천해요! 학교 연습림을 자주 방문하며 나무 이름과 친해지세요.' },
+                        { year: '2학년', title: '조림과 측정의 기술', cert: '토익 750점 이상 또는 오픽 IM2 이상', desc: '👨‍🏫 멘토의 조언: 숲을 가꾸는 <조림학>과 나무의 부피를 재는 <산림측정학>은 필수입니다. 현장에서 직접 측척기를 다뤄보는 실습에 적극적으로 참여하세요.' },
+                        { year: '3학년', title: '본격적인 산림 경영 기획', cert: '산림기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <산림경영학>과 <임업경제학>을 통해 숲을 돈이 되는 자원으로 기획하는 법을 배웁니다. 3학년 겨울방학부터 기사 필기 공부를 빡세게 시작해야 합니다.' },
+                        { year: '4학년', title: '전문가로의 도약', cert: '산림기사 (실기 최종 취득) / 임업종묘기사', desc: '👨‍🏫 멘토의 조언: 산림청이나 산림조합 등 원하는 기관의 현장 실습을 꼭 다녀오세요. 1학기에 기사 최종 합격을 마무리하고, 하반기 공채에 집중합니다.' }
+                    ]
+                },
+                {
+                    id: 'r2', title: '나무의사', category: '전문직/나무병원', desc: '수목의 피해를 진단하고 처방하여 건강한 숲과 가로수를 유지하는 국가공인 전문가입니다.', icon: '🩺', color: 'primary',
+                    skills: [{ name: '수목 병해충 진단', percent: 95 }, { name: '농약 및 처방', percent: 90 }, { name: '수목 생리 이해', percent: 85 }],
+                    certs: ['나무의사', '수목치료기술자', '식물보호기사'],
+                    timeline: [
+                        { year: '1학년', title: '식물 생리 기초', cert: '생물분류기사(식물) 필기 기초 스터디', desc: '👨‍🏫 멘토의 조언: 의사가 인체를 알아야 하듯, 나무의사는 <일반생물학>과 <수목학>으로 식물의 생리 구조를 완벽히 이해해야 합니다.' },
+                        { year: '2학년', title: '병해충 식별 훈련', cert: '토익 700점 이상 (나무의사 양성기관 선발 대비)', desc: '👨‍🏫 멘토의 조언: <수목병리학>과 <산림해충학>은 나무의사 시험의 핵심 과목입니다! 잎사귀의 반점이나 벌레 자국만 보고도 원인을 유추하는 훈련을 하세요.' },
+                        { year: '3학년', title: '진단 및 약제 처방', cert: '식물보호기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <수목생리학>과 <산림보호학>을 들으며 병의 원인을 분석하고, 농약 처방 원리를 배웁니다. 겨울방학엔 식보 필기를 꼭 준비하세요.' },
+                        { year: '4학년', title: '나무의사 양성과정 준비', cert: '식물보호기사 (최종 취득) / 나무의사 양성과정 이수', desc: '👨‍🏫 멘토의 조언: 1학기에 식물보호기사 취득을 완료하세요. 졸업 직후 국가 지정 "나무의사 양성기관" 150시간 교육을 수강할 수 있도록 일정 관리가 필수입니다.' }
+                    ]
+                },
+                {
+                    id: 'r3', title: '산림치유지도사', category: '보건/복지/휴양림', desc: '숲이 가진 치유 인자를 활용하여 사람들의 신체적, 정신적 건강 증진을 돕는 프로그램을 기획합니다.', icon: '🧘', color: 'primary',
+                    skills: [{ name: '치유 프로그램 기획', percent: 90 }, { name: '산림 생태 해설', percent: 85 }, { name: '참여자 심리 이해', percent: 75 }],
+                    certs: ['산림치유지도사(1,2급)', '숲해설가'],
+                    timeline: [
+                        { year: '1학년', title: '숲의 가치 이해', cert: '심리상담사 2급 등 보건/심리 관련 민간 자격증', desc: '👨‍🏫 멘토의 조언: <산림환경자원학개론>을 들으며 휴양적 기능에 집중해 보세요. 심리학 교양 과목을 들어두는 것도 강력 추천합니다.' },
+                        { year: '2학년', title: '휴양과 생태의 접목', cert: '대한적십자사 응급처치 일반과정 수료', desc: '👨‍🏫 멘토의 조언: <산림휴양학>과 <산림미학>을 수강하며 사람들이 어떤 숲의 형태에서 안정감을 느끼는지 공간적/미적 요소를 분석하는 법을 배웁니다.' },
+                        { year: '3학년', title: '치유 프로그램 기획', cert: '숲해설가 양성과정 수료', desc: '👨‍🏫 멘토의 조언: 핵심 과목인 <산림치유학>을 꼭 들으세요. 피톤치드, 음이온 등 환경 인자가 인체에 미치는 의학적 메커니즘을 심도 있게 배웁니다.' },
+                        { year: '4학년', title: '실무 실습 및 양성과정', cert: '산림치유지도사 2급 양성과정 입과', desc: '👨‍🏫 멘토의 조언: 국립산림치유원(영주) 등에서의 치유 프로그램 보조 강사 실습을 추천합니다. 졸업 후 2급 양성과정에 바로 입과할 준비를 하세요.' }
+                    ]
+                },
+                {
+                    id: 'r4', title: '산림기술사', category: '최고급 기술/컨설팅', desc: '산림 사업에 대한 고도의 전문 지식을 바탕으로 계획, 설계, 감리를 수행하는 최고 권위자입니다.', icon: '📐', color: 'primary',
+                    skills: [{ name: '대규모 임업 프로젝트 설계', percent: 95 }, { name: '산림토목/사방공학', percent: 90 }, { name: '산림 법규 및 정책 감리', percent: 90 }],
+                    certs: ['산림기술사(장기)', '산림공학기술자', '산림기사'],
+                    timeline: [
+                        { year: '1학년', title: '거시적 환경 이해', cert: '한국사능력검정시험 1급, 컴퓨터활용능력 1급', desc: '👨‍🏫 멘토의 조언: 기술사는 숲 전체를 조망해야 합니다. <산림생태학>과 기초 과학 과목을 들으며 산림을 하나의 거대한 시스템으로 이해하는 시야를 기르세요.' },
+                        { year: '2학년', title: '산림 공학의 기초', cert: '전산응용건축제도기능사 (AutoCAD 능력 입증)', desc: '👨‍🏫 멘토의 조언: 구조물을 다루는 <산림토목학>과 길을 내는 <임도공학>이 필수입니다! 공학용 계산기와 CAD 도면 보는 법에 매우 능숙해져야 합니다.' },
+                        { year: '3학년', title: '재해 방지 및 설계', cert: '산림기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <사방공학>과 <산림수문학>을 통해 산사태를 막고 물길을 다스리는 최고급 기술을 배웁니다. 3학년 겨울엔 무조건 기사 필기 올인입니다.' },
+                        { year: '4학년', title: '엔지니어링 마인드셋', cert: '산림기사 (최종 취득) / 산림공학기술자 등급 준비', desc: '👨‍🏫 멘토의 조언: 기사 취득 후 산림엔지니어링 회사에 취업하여 실무 경력을 4년 이상 쌓아야 기술사 응시 자격이 주어집니다. 설계/감리 업무에 적응할 마음의 준비를 하세요.' }
+                    ]
+                },
+                {
+                    id: 'r5', title: '숲해설가 / 유아숲지도사', category: '교육/관광', desc: '국민들이 숲의 가치와 생태계를 쉽게 이해할 수 있도록 교육하고 체험 활동을 지도합니다.', icon: '🏕️', color: 'primary',
+                    skills: [{ name: '동식물 생태 지식', percent: 95 }, { name: '스토리텔링/교육 진행', percent: 90 }, { name: '유아 심리 및 안전 관리', percent: 80 }],
+                    certs: ['숲해설가', '유아숲지도사', '자연환경해설사'],
+                    timeline: [
+                        { year: '1학년', title: '동식물과 친해지기', cert: '컴퓨터활용능력 2급 이상, 한국사능력검정시험 2급 이상', desc: '👨‍🏫 멘토의 조언: <식물분류학>과 <수목학>을 수강하며 야외 캠퍼스에 있는 모든 풀과 나무의 이름을 스토리텔링과 함께 외워보세요.' },
+                        { year: '2학년', title: '생태계 상호작용 이해', cert: '대한적십자사 응급처치 일반과정 수료', desc: '👨‍🏫 멘토의 조언: <산림생태학>과 <야생동물관리학>을 통해 곤충, 새, 식물이 어떻게 서로 돕는지 재미있는 이야깃거리를 많이 수집하세요.' },
+                        { year: '3학년', title: '교육 방법론 습득', cert: '유아숲지도사 전문 양성과정 이수', desc: '👨‍🏫 멘토의 조언: <환경교육론>이나 사범대 교직 과목을 청강하는 것도 훌륭한 선택입니다. 사람들에게 설명하는 발표 능력을 기르세요.' },
+                        { year: '4학년', title: '양성과정 및 실무 수습', cert: '숲해설가 양성과정 이수', desc: '👨‍🏫 멘토의 조언: 지역 내 유아숲체험원이나 수목원에서 주말 보조교사 아르바이트를 해보세요. 산림청 지정 양성과정(주말반)을 병행 수료하는 것이 핵심입니다.' }
+                    ]
+                },
+                {
+                    id: 'r6', title: '수목원/식물원 큐레이터', category: '연구원/전시/보전', desc: '희귀 식물을 수집·보전하며, 관람객을 위한 식물 전시 기획 및 식물 자원 연구를 수행합니다.', icon: '🌿', color: 'primary',
+                    skills: [{ name: '식물 분류 및 식별', percent: 95 }, { name: '식물 증식/재배 기술', percent: 90 }, { name: '전시 기획력', percent: 75 }],
+                    certs: ['종자기사', '식물보호기사', '박물관및미술관준학예사'],
+                    timeline: [
+                        { year: '1학년', title: '식물학 기초 다지기', cert: '토익 800점 이상 또는 오픽 IH 이상 (국립/공공기관 대비)', desc: '👨‍🏫 멘토의 조언: <일반식물학>과 <형태학>을 통해 식물의 구조를 정밀하게 파악합니다. 식물 표본(압화)을 만드는 연습을 시작하세요.' },
+                        { year: '2학년', title: '분류와 유전 연구', cert: '식물분류기사(식물) 필기 완벽 대비', desc: '👨‍🏫 멘토의 조언: <수목분류학>과 <산림유전학>을 수강하며 특산 식물과 희귀 식물의 학명을 정확히 암기하고 그 보전 가치를 공부합니다.' },
+                        { year: '3학년', title: '종자 증식 기술', cert: '종자기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <임업종묘학>은 큐레이터의 핵심 무기입니다. 온실에서 씨앗을 발아시키고 묘목을 키워내는 실습을 반복하세요.' },
+                        { year: '4학년', title: '전시 기획 및 인턴십', cert: '종자기사 (최종 취득) / 박물관및미술관준학예사 시험 준비', desc: '👨‍🏫 멘토의 조언: 방학 중 국립백두대간수목원 등 실습생(인턴) 프로그램에 무조건 지원하세요. 큐레이터 채용의 가장 강력한 스펙이 됩니다.' }
+                    ]
+                },
+                {
+                    id: 'r7', title: '국립공원 레인저 (공단직원)', category: '공공기관/보호', desc: '국립공원의 생태계를 보호하고 멸종위기종을 복원하며, 탐방객의 안전을 책임집니다.', icon: '⛰️', color: 'primary',
+                    skills: [{ name: '현장 순찰/안전 구조', percent: 90 }, { name: '야생동식물 보호 및 복원', percent: 85 }, { name: '자연환경 관련 법규', percent: 85 }],
+                    certs: ['자연생태복원기사', '산림기사', '응급구조사'],
+                    timeline: [
+                        { year: '1학년', title: '자연 보호 윤리', cert: '한국사능력검정시험 1급 (공단 가산점 필수)', desc: '👨‍🏫 멘토의 조언: <환경윤리학>과 <생물다양성개론>을 수강하며 자연 공원을 왜 지켜야 하는지 철학적 기반을 다집니다. 국립공원 자원봉사를 시작하세요.' },
+                        { year: '2학년', title: '동식물 보전 실무', cert: '응급구조사 2급 또는 인명구조요원 자격 취득', desc: '👨‍🏫 멘토의 조언: <야생동물관리학>과 <보호생물학>을 통해 멸종위기종의 흔적을 추적하고 서식지를 관리하는 실무를 배웁니다.' },
+                        { year: '3학년', title: '공원 행정 및 관리', cert: '자연생태복원기사 또는 산림기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <자연공원관리론>과 <산림보호학>으로 국립공원 단속 법규와 행정을 익힙니다. 쌍기사를 목표로 필기 공부를 병행하세요.' },
+                        { year: '4학년', title: 'NCS 및 가산점 헌팅', cert: '기사 최종 취득 및 NCS(직업기초능력) 실전 훈련', desc: '👨‍🏫 멘토의 조언: 기사 자격증을 취득 후 국립공원공단 채용 대비 NCS 스터디를 하세요. 체력 검정과 면접에 대비해 산행과 롤플레잉 연습도 필요합니다.' }
+                    ]
+                },
+                {
+                    id: 'r8', title: '임산물 가공·유통 전문가', category: '유통/마케팅/창업', desc: '목재, 버섯, 약초 등 다양한 임산물의 부가가치를 높이는 가공 기술을 연구하고 유통망을 구축합니다.', icon: '🍄', color: 'primary',
+                    skills: [{ name: '임산물 품질 관리', percent: 90 }, { name: '시장 분석/마케팅', percent: 85 }, { name: '가공 기술 이해', percent: 80 }],
+                    certs: ['임산가공기사', '유통관리사', '식품기사'],
+                    timeline: [
+                        { year: '1학년', title: '자원의 물리적 이해', cert: '컴퓨터활용능력 1급 (유통 데이터 분석 필수)', desc: '👨‍🏫 멘토의 조언: <목재이학>을 통해 나무의 성질을 배우고, <특수임산학>으로 버섯, 수액, 약초 등 돈이 되는 비목재 임산물에 눈을 뜨세요.' },
+                        { year: '2학년', title: '경제와 시장 분석', cert: '유통관리사 2급 취득, 검색광고마케터 1급', desc: '👨‍🏫 멘토의 조언: <임업경제학>을 수강하며 산촌 특산물의 가격 결정 및 유통 구조를 파악합니다. 경영/마케팅 교양 수업도 적극 수강하세요.' },
+                        { year: '3학년', title: '가공과 신소재', cert: '식품기사 또는 임산가공기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <임산화학>과 <목재보존학>을 통해 썩기 쉬운 임산물을 오랫동안 좋은 품질로 가공하는 기술을 배웁니다.' },
+                        { year: '4학년', title: '비즈니스 모델 구축', cert: '기사 자격증 최종 취득 / 무역관련 자격증', desc: '👨‍🏫 멘토의 조언: 지역 임산물을 활용한 가공식품 브랜드 런칭 기획서를 캡스톤 과제로 진행해보세요. 이 기획서가 취업 및 창업의 밑거름이 됩니다.' }
+                    ]
+                },
+                {
+                    id: 'r9', title: '도시숲/정원 디자이너', category: '조경/디자인', desc: '미세먼지 저감 및 열섬 현상 완화를 위한 도시숲, 가로수길, 정원을 설계하고 시공합니다.', icon: '⛲', color: 'primary',
+                    skills: [{ name: '조경 설계 (CAD)', percent: 95 }, { name: '수종 배식 계획', percent: 90 }, { name: '공간 디자인 감각', percent: 80 }],
+                    certs: ['조경기사', '식물보호기사'],
+                    timeline: [
+                        { year: '1학년', title: '공간 스케치 기초', cert: 'GTQ 포토샵 1급, GTQi 일러스트 1급', desc: '👨‍🏫 멘토의 조언: <조경학개론>과 <제도및설계기초>를 수강하세요. 손으로 직접 도면을 그리고 렌더링에 필요한 포토샵 감각을 미리 키워두세요.' },
+                        { year: '2학년', title: '디자인의 재료, 수목', cert: '전산응용건축제도기능사 취득', desc: '👨‍🏫 멘토의 조언: 디자인이 살아남으려면 <조경수목학>과 <화훼학> 지식이 필수입니다. 도심 공해에 강한 나무들을 집중적으로 외우세요.' },
+                        { year: '3학년', title: 'CAD 및 3D 모델링', cert: '조경기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <조경설계스튜디오>에서 AutoCAD와 SketchUp을 밥 먹듯 다루게 됩니다. 과제물이 모두 포트폴리오가 되니 정성을 다하세요.' },
+                        { year: '4학년', title: '졸업작품 및 포트폴리오', cert: '조경기사 (최종 취득) / 식물보호기사', desc: '👨‍🏫 멘토의 조언: 만든 도면과 3D 렌더링 이미지를 모아 감각적인 개인 포트폴리오 북을 완성하여 조경/설계 회사에 지원하세요.' }
+                    ]
+                },
+                {
+                    id: 'r10', title: '산불재난특수진화대원', category: '국가기관/재난안전', desc: '대형 산불 발생 시 최일선에 투입되어 화선을 구축하고 산불을 진화합니다.', icon: '🔥', color: 'primary',
+                    policyId: 'ai-edge',
+                    skills: [{ name: '산불 진화 장비 운용', percent: 95 }, { name: '지형 및 기상 분석', percent: 85 }, { name: '강인한 체력', percent: 95 }],
+                    certs: ['산불진화대원', '산림기사', '응급구조사'],
+                    timeline: [
+                        { year: '1학년', title: '지형과 숲의 취약성 파악', cert: '1종 대형 운전면허 (진화차량 운전 우대)', desc: '👨‍🏫 멘토의 조언: 불이 산의 능선을 타고 어떻게 번지는지 <지형학>과 <수목학>을 통해 이해하세요. 소방 차량 운전을 위해 1종 대형이나 수동 면허가 유리합니다.' },
+                        { year: '2학년', title: '기상과 바람의 이해', cert: '응급구조사 2급 자격 취득', desc: '👨‍🏫 멘토의 조언: 산불은 바람이 결정합니다. <미기상학>을 수강하여 푄 현상이나 골짜기 바람이 화재 확산에 미치는 영향을 과학적으로 분석하세요.' },
+                        { year: '3학년', title: '진화 전술 및 재해 관리', cert: '산림기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <산림재해관리학>을 통해 방화선 구축, 맞불 놓기 등 전문 진화 전술 이론을 배웁니다. 겨울방학엔 전공 총정리로 기사를 준비하세요.' },
+                        { year: '4학년', title: '체력 검정 및 실무 투입 준비', cert: '산불진화대원 교육 이수 / 체력 검정 통과', desc: '👨‍🏫 멘토의 조언: 15kg 등짐펌프를 매고 산을 오를 체력이 필수입니다! 산불 조심 기간에 지자체 산불예방진화대 단기 알바로 현장 경험을 쌓으세요.' }
+                    ]
+                }
+            ],
+            convergence: [
+                {
+                    id: 'c1', title: '산림 공간정보 분석가 (GIS)', category: 'IT/연구원', desc: '위성 영상과 드론 데이터로 산림 공간 정보를 분석하고 디지털 트윈 지도를 제작합니다.', icon: '🛰️', color: 'secondary',
+                    policyId: 'ai-infra',
+                    skills: [{ name: 'GIS S/W (QGIS 등)', percent: 95 }, { name: '위성/드론 데이터 분석', percent: 90 }, { name: '공간 통계(Python)', percent: 85 }],
+                    certs: ['측량및지형공간정보기사', '정보처리기사'],
+                    timeline: [
+                        { year: '1학년', title: '데이터와 컴퓨터 기초', cert: '컴퓨터활용능력 1급, 한국사능력검정시험 1급', desc: '👨‍🏫 멘토의 조언: <컴퓨터적사고>와 <통계학입문>을 들으며 데이터 처리 기초를 다집니다. 대규모 공공데이터를 다루기 위해 엑셀 고급 기능을 익혀두세요.' },
+                        { year: '2학년', title: '공간 정보의 세계로', cert: '데이터분석준전문가(ADsP) 자격 취득', desc: '👨‍🏫 멘토의 조언: 본격적으로 <GIS개론>을 수강하며 QGIS 프로그램을 만져봅니다. 지도에 데이터를 얹어 시각화하는 시각을 기르세요.' },
+                        { year: '3학년', title: '3D 모델링과 고급 분석', cert: '측량및지형공간정보기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <산림공간정보분석>을 통해 Python을 GIS에 접목하는 법을 배웁니다. 3학년 겨울방학이 기사 필기 합격의 골든타임입니다.' },
+                        { year: '4학년', title: '포트폴리오 지도 제작', cert: '측량및지형공간정보기사 (최종 취득) / 정보처리기사', desc: '👨‍🏫 멘토의 조언: 공공기관 공모전에 나갈 "재해 위험 분석 지도" 같은 나만의 포트폴리오를 만드세요. 실기 시험까지 빠르게 패스하는 게 중요합니다.' }
+                    ]
+                },
+                {
+                    id: 'c2', title: '스마트 임업 솔루션 개발자', category: 'IT/솔루션개발', desc: 'IoT 센서와 기술을 양묘, 벌목 현장에 접목하여 자동화 및 생산성 향상 시스템을 개발합니다.', icon: '💻', color: 'secondary',
+                    skills: [{ name: '프로그래밍 (Python/C++)', percent: 90 }, { name: 'IoT 시스템 아키텍처', percent: 85 }, { name: '소프트웨어 엔지니어링', percent: 75 }],
+                    certs: ['정보처리기사', '리눅스마스터'],
+                    timeline: [
+                        { year: '1학년', title: '코딩의 첫걸음', cert: 'COS Pro 1급 (Python 또는 C++)', desc: '👨‍🏫 멘토의 조언: <파이썬프로그래밍>과 <C언어기초>를 수강하세요. 구글링(Stack Overflow)하며 버그를 스스로 해결하는 습관이 중요합니다.' },
+                        { year: '2학년', title: '소프트웨어 뼈대 세우기', cert: '리눅스마스터 2급 취득', desc: '👨‍🏫 멘토의 조언: <자료구조>와 <알고리즘>을 학습하여 효율적인 코드 작성법을 배웁니다. 백준 등에서 매일 1문제씩 코딩 테스트 연습을 시작하세요.' },
+                        { year: '3학년', title: '하드웨어와 소프트웨어의 융합', cert: '정보처리기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <스마트임업개론>과 <사물인터넷(IoT)응용>을 통해 센서값을 웹 서버로 보내는 실습을 진행합니다. 겨울방학엔 정처기 필기를 부수세요!' },
+                        { year: '4학년', title: '대시보드 솔루션 론칭', cert: '정보처리기사 최종 취득, SQL 개발자(SQLD)', desc: '👨‍🏫 멘토의 조언: 센서 데이터를 시각화하는 웹/앱 대시보드 졸업작품을 완성하세요. 코딩 테스트를 준비하며 IT 테크 기업 취업 문을 두드리세요.' }
+                    ]
+                },
+                {
+                    id: 'c3', title: '산림 탄소 배출권 거래 전문가', category: '컨설팅/금융', desc: '기업의 ESG 경영을 위해 산림 기반 온실가스 감축 사업을 기획하고 탄소 크레딧을 평가합니다.', icon: '📈', color: 'secondary',
+                    skills: [{ name: '탄소 흡수량 산정/회계', percent: 90 }, { name: '기후변화 협약 이해', percent: 85 }, { name: '경제 분석', percent: 80 }],
+                    certs: ['온실가스관리기사', '산림기사'],
+                    timeline: [
+                        { year: '1학년', title: '글로벌 기후 이슈 파악', cert: '토익 850점 이상 또는 오픽 IH 이상 (글로벌 리포트 리서치)', desc: '👨‍🏫 멘토의 조언: 기후 위기는 거대한 글로벌 금융 시장입니다! <기후변화와산림>, <환경경제학개론>을 들으며 글로벌 영어 리포트에 익숙해지세요.' },
+                        { year: '2학년', title: '나무의 탄소 저장량 계산', cert: '데이터분석준전문가(ADsP) 취득', desc: '👨‍🏫 멘토의 조언: <산림측정학>이 핵심입니다. 흉고직경을 재서 숲이 몇 톤의 탄소를 흡수하는지 엑셀 데이터로 정확히 수치화하는 훈련을 반복하세요.' },
+                        { year: '3학년', title: '제도 분석 및 정책 기획', cert: '온실가스관리기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <온실가스관리론>과 <산림정책학>을 통해 복잡한 배출권 거래 규칙을 분석합니다. 기사 필기 합격은 3학년 겨울의 필수 목표입니다.' },
+                        { year: '4학년', title: '실전 사업 계획서 작성', cert: '온실가스관리기사 (최종 취득) / 산림기사', desc: '👨‍🏫 멘토의 조언: 특정 임야의 "산림탄소상쇄사업 사업계획서"를 기획해 재무성(IRR)을 도출하는 프로젝트를 완성하여 컨설팅 펌 포트폴리오로 제출하세요.' }
+                    ]
+                },
+                {
+                    id: 'c4', title: 'AI 산림 자원 데이터 분석가', category: 'AI/빅데이터', desc: '기상, 토양 데이터를 딥러닝으로 분석하여 산불 예측, 수확량 예측 AI 모델을 개발합니다.', icon: '🧠', color: 'secondary',
+                    policyId: 'ai-talent',
+                    skills: [{ name: '머신러닝/딥러닝(PyTorch)', percent: 95 }, { name: '데이터 전처리', percent: 90 }, { name: '통계학적 지식', percent: 80 }],
+                    certs: ['빅데이터분석기사', 'ADsP(데이터분석준전문가)'],
+                    timeline: [
+                        { year: '1학년', title: '수학적 토대 마련', cert: 'SQL 개발자(SQLD) 자격 취득', desc: '👨‍🏫 멘토의 조언: AI의 근본은 수학입니다. <선형대수학>과 <기초통계학>을 꼼꼼히 들어두면 나중에 딥러닝 수식을 마주할 때 훨씬 수월합니다.' },
+                        { year: '2학년', title: '빅데이터 전처리 마스터', cert: '데이터분석준전문가(ADsP) 취득', desc: '👨‍🏫 멘토의 조언: <파이썬데이터분석> 수업에서 Pandas를 마스터하세요. 결측치가 많은 공공데이터를 깔끔하게 정제하는 게 데이터 과학자의 핵심 역량입니다.' },
+                        { year: '3학년', title: '머신러닝과 AI 모델링', cert: '빅데이터분석기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <머신러닝기초>와 <딥러닝응용>을 통해 산불 발생 확률 등을 예측하는 PyTorch 모델을 직접 훈련시켜 봅니다.' },
+                        { year: '4학년', title: '캐글(Kaggle) 및 실무 프로젝트', cert: '빅데이터분석기사 (최종 취득)', desc: '👨‍🏫 멘토의 조언: 공공데이터 분석 경진대회나 캐글에 참가해 순위를 올리세요. Github에 코드를 정리하고 블로그를 쓰면 데이터 연구소 취업 프리패스입니다.' }
+                    ]
+                },
+                {
+                    id: 'c5', title: '산림 드론 운용 및 매핑 전문가', category: '드론운용/방재', desc: '산악 지형에서 라이다(LiDAR) 등 특수 카메라가 장착된 드론으로 정밀 지형 측량을 수행합니다.', icon: '🚁', color: 'secondary',
+                    policyId: 'ai-edge',
+                    skills: [{ name: '초경량비행장치 조종', percent: 95 }, { name: 'LiDAR 데이터 처리', percent: 85 }, { name: '비행 설계', percent: 80 }],
+                    certs: ['초경량비행장치조종자(1종)', '측량및지형공간정보기사'],
+                    timeline: [
+                        { year: '1학년', title: '하늘에서 본 숲의 이해', cert: '1종 보통 운전면허 (드론 탑재 차량 운행 필수)', desc: '👨‍🏫 멘토의 조언: <사진측량학기초>와 <지도학>을 수강하며 3D 공간 지각력을 키우세요. 카메라 센서 지식도 함께 쌓아두세요.' },
+                        { year: '2학년', title: '드론 비행과 법규', cert: '초경량비행장치 무인멀티콥터 3종 자격 취득', desc: '👨‍🏫 멘토의 조언: <드론학개론>과 <항공법규>를 배웁니다. 비행 금지 구역과 허가 절차를 완벽히 숙지하고 소형 드론으로 비행 감각을 익혀보세요.' },
+                        { year: '3학년', title: '드론 매핑 실무 (Pix4D)', cert: '초경량비행장치(드론) 1종 실기 준비', desc: '👨‍🏫 멘토의 조언: <드론사진측량실무>에서 촬영한 수백 장의 항공 사진을 병합해 정사영상과 3D 지형(DEM)을 만들어내는 매핑 기술을 마스터하세요.' },
+                        { year: '4학년', title: '국가 자격증 취득 및 비행 로깅', cert: '드론 1종 국가자격 취득 / 측량기사', desc: '👨‍🏫 멘토의 조언: 전문 방제/측량 기업 취업의 핵심은 드론 1종 면허입니다. 비행 학원에서 실기 시간을 채우고 자격증을 따내세요.' }
+                    ]
+                },
+                {
+                    id: 'c6', title: '임업용 로봇 및 자동화 엔지니어', category: '로보틱스/스마트팜', desc: '가파른 지형을 오르는 보행 로봇이나 중장비 무인화 시스템의 하드웨어와 제어를 설계합니다.', icon: '🤖', color: 'secondary',
+                    policyId: 'ai-infra',
+                    skills: [{ name: '로봇 제어 공학(ROS)', percent: 90 }, { name: '센서 인터페이스', percent: 85 }, { name: '기구학 및 역학', percent: 75 }],
+                    certs: ['메카트로닉스기사', '기계설계기사'],
+                    timeline: [
+                        { year: '1학년', title: '기계와 전자의 만남', cert: '컴퓨터활용능력 1급 취득', desc: '👨‍🏫 멘토의 조언: <일반물리학>과 <전기전자공학개론> 기초가 정말 중요합니다. 아두이노 키트를 사서 회로를 구성해보는 취미를 가지세요.' },
+                        { year: '2학년', title: '하드웨어 제어 입문', cert: '3D프린터운용기능사 취득 (기구 설계 대비)', desc: '👨‍🏫 멘토의 조언: <임업기계학>을 통해 기존 장비의 구동 원리를 배우고, 센서 입출력을 통해 모터를 제어하는 마이크로컨트롤러 실습에 집중하세요.' },
+                        { year: '3학년', title: '로봇 운영체제(ROS)와 자율주행', cert: '메카트로닉스기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <로봇공학기초>를 수강하며 장애물을 피하는 로봇 매핑 및 제어 알고리즘을 배웁니다. 겨울방학엔 융복합 기사를 준비하세요.' },
+                        { year: '4학년', title: '자율주행 프로토타입 제작', cert: '메카트로닉스기사 (실기 취득) / 기계설계기사', desc: '👨‍🏫 멘토의 조언: 직접 프레임을 3D 설계하고 모터와 센서를 단 "묘목 운반용 소형 자율 로봇"을 졸업작품으로 만드세요. 최고의 포트폴리오입니다.' }
+                    ]
+                },
+                {
+                    id: 'c7', title: '산림 바이오매스/재생에너지 연구원', category: '에너지/연구소', desc: '벌채 부산물 등을 활용하여 친환경 목재 펠릿, 바이오에탄올을 추출하는 기술을 연구합니다.', icon: '♻️', color: 'secondary',
+                    skills: [{ name: '바이오매스 화학 분석', percent: 90 }, { name: '에너지 변환 공정 설계', percent: 85 }, { name: '탄소 효율 평가', percent: 80 }],
+                    certs: ['신재생에너지발전설비기사', '화학분석기사'],
+                    timeline: [
+                        { year: '1학년', title: '화학으로 나무 쪼개보기', cert: '위험물산업기사 필기 합격 (화학 기초 증명)', desc: '👨‍🏫 멘토의 조언: <일반화학>과 <유기화학>을 꼼꼼히 수강하여 나무를 이루는 셀룰로오스와 리그닌의 분자 구조와 화학 반응을 이해하세요.' },
+                        { year: '2학년', title: '자원을 에너지로 바꾸는 공학', cert: '화학분석기능사 취득', desc: '👨‍🏫 멘토의 조언: <임산화학>과 <산림생물공학>을 통해 나무 부산물을 유용한 에너지 물질로 변환하는 화학적/생물학적 기초 이론을 다집니다.' },
+                        { year: '3학년', title: '재생에너지 공정 기술', cert: '신재생에너지발전설비기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <바이오에너지공학> 수강 필수! 열분해나 발효 공정 실습에 적극 참여하세요. 신재생에너지 기사 자격증도 필수입니다.' },
+                        { year: '4학년', title: '랩(Lab) 연구 및 대학원 준비', cert: '신재생에너지발전설비기사 (최종 취득) / 화학분석기사', desc: '👨‍🏫 멘토의 조언: 에너지 연구 분야는 석사 이상을 우대합니다. 학부연구생으로 랩실에 들어가 바이오에탄올 추출 효율 개선 논문 작업에 뛰어드세요.' }
+                    ]
+                },
+                {
+                    id: 'c8', title: 'ESG 경영 산림 컨설턴트', category: '경영컨설팅', desc: '대기업이 자연자본 공시(TNFD) 및 탄소 중립을 달성할 수 있도록 생물다양성 보전 전략을 컨설팅합니다.', icon: '💼', color: 'secondary',
+                    policyId: 'ai-talent',
+                    skills: [{ name: 'ESG 프레임워크(TNFD) 이해', percent: 95 }, { name: '지속가능성 보고서 작성', percent: 90 }, { name: '환경 영향 평가', percent: 85 }],
+                    certs: ['경영지도사', '자연생태복원기사', '온실가스관리기사'],
+                    timeline: [
+                        { year: '1학년', title: '경영과 환경의 교집합 찾기', cert: '오픽 AL 또는 토익스피킹 AM 이상 (컨설팅 펌 필수)', desc: '👨‍🏫 멘토의 조언: <환경경제학>과 타 전공의 <경영학원론>을 들으며 기업의 비즈니스 로직을 이해하세요. 컨설팅 펌 진출을 위해 최상위권 어학 점수가 필요합니다.' },
+                        { year: '2학년', title: '생태계 영향 측정하기', cert: '데이터분석준전문가(ADsP) 취득', desc: '👨‍🏫 멘토의 조언: <환경영향평가론>과 <산림생태학>을 수강하며 기업 활동이 숲에 미치는 영향을 정량적인 데이터로 평가하는 법을 배웁니다.' },
+                        { year: '3학년', title: '글로벌 지속가능 전략', cert: '온실가스관리기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <산림정책학>을 수강하고 TNFD 등 최신 국제 협약을 스터디하세요. 온실가스관리기사를 준비하며 실무 역량을 입증할 준비를 합니다.' },
+                        { year: '4학년', title: '컨설팅 펌 RA(인턴) 도전', cert: '온실가스관리기사 (실기 취득) / 경영지도사', desc: '👨‍🏫 멘토의 조언: 가상 기업의 산림 ESG 전략 기획서를 포트폴리오로 만들어 대형 회계법인/컨설팅펌의 리서치 어시스턴트(RA) 인턴십에 반드시 지원하세요.' }
+                    ]
+                },
+                {
+                    id: 'c9', title: '에코투어리즘(생태관광) 플랫폼 기획자', category: 'IT서비스/기획', desc: '산림 자원 데이터를 통합하여 사용자 맞춤형 생태 관광 코스를 추천하는 앱 서비스를 기획합니다.', icon: '📱', color: 'secondary',
+                    skills: [{ name: '서비스/UI·UX 기획', percent: 90 }, { name: '공공 데이터 API 활용', percent: 85 }, { name: '앱 프로덕트 매니지먼트', percent: 80 }],
+                    certs: ['정보처리기사', '데이터분석준전문가(ADsP)'],
+                    timeline: [
+                        { year: '1학년', title: '생태 관광의 매력 발견', cert: 'GTQ 포토샵 1급, GTQi 일러스트 1급', desc: '👨‍🏫 멘토의 조언: <에코투어리즘개론>과 <산림휴양학>을 들으며 기존 관광과의 차이를 이해합니다. 시중의 휴양림 앱들의 장단점을 꼼꼼히 리뷰해보세요.' },
+                        { year: '2학년', title: 'IT 서비스와 데이터 기초', cert: 'SQL 개발자(SQLD) 취득', desc: '👨‍🏫 멘토의 조언: <데이터베이스기초>를 수강하며 산림청 공공 API(등산로, 휴양림 데이터 등)를 다뤄보세요. 기획자는 데이터베이스 구조를 볼 줄 알아야 합니다.' },
+                        { year: '3학년', title: '사용자 중심 UI/UX 기획', cert: '데이터분석준전문가(ADsP) 취득', desc: '👨‍🏫 멘토의 조언: <HCI> 과목을 통해 사용자 친화적인 앱 화면을 기획해봅니다. Figma(피그마) 툴을 꼭 독학해서 와이어프레임을 그릴 줄 알아야 해요.' },
+                        { year: '4학년', title: '플랫폼 MVP 론칭', cert: '정보처리기사', desc: '👨‍🏫 멘토의 조언: 개발, 디자인 전공 학생들과 융복합 팀을 꾸려 해커톤이나 캡스톤 대회에 출전하세요. "동작하는 MVP 앱" 개발 경험이 가장 큰 무기입니다.' }
+                    ]
+                },
+                {
+                    id: 'c10', title: '산림생태복원(Eco-engineering) 전문가', category: '환경공학/설계', desc: '훼손된 산지나 산불 피해지를 첨단 공법(자연기반해법, NbS)을 적용하여 건강한 생태계로 복원합니다.', icon: '🌱', color: 'secondary',
+                    skills: [{ name: '훼손지 복원 공학/설계', percent: 95 }, { name: '토양 및 식생 분석', percent: 90 }, { name: '자연기반해법(NbS) 적용', percent: 85 }],
+                    certs: ['자연생태복원기사', '산림토목기사'],
+                    timeline: [
+                        { year: '1학년', title: '생명의 기반, 흙과 지형', cert: '컴퓨터활용능력 1급, 한국사능력검정시험 1급', desc: '👨‍🏫 멘토의 조언: <토양학>과 <지형학>을 통해 훼손된 땅이 왜 비옥함을 잃었는지 원인을 파악하세요.' },
+                        { year: '2학년', title: '목표 식생 설정', cert: '식물분류기사(식물) 필기 스터디', desc: '👨‍🏫 멘토의 조언: <산림생태학>과 <식생조사방법론>을 통해 그 지역 기후에 가장 잘 맞고 자생력이 강한 선구수종을 골라내는 눈을 키우세요.' },
+                        { year: '3학년', title: '공학적 복원 기술 설계', cert: '자연생태복원기사 (필기 합격)', desc: '👨‍🏫 멘토의 조언: <산림훼손지복원>과 <사방공학>을 수강하며 씨앗을 뿜어 붙이는 녹화 공법이나 사면 안정화 기술을 배웁니다. 기사 필기에 올인하세요.' },
+                        { year: '4학년', title: '복원 실시설계 포트폴리오', cert: '자연생태복원기사 (실기 취득) / 산림토목기사', desc: '👨‍🏫 멘토의 조언: 채석장 훼손지나 산불 피해지를 대상지로 삼아 공법 선정부터 예산 내역서까지 포함된 "생태복원 실시설계서"를 졸업작품으로 완성해보세요.' }
+                    ]
+                }
+            ]
+        };
+
+        const portfoliosData = [
+            {
+                id: 'p1',
+                title: '지리산 멸종위기종 서식지 적합성 공간 분석',
+                tag: 'GIS/데이터분석',
+                image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&q=80&w=800',
+                info: '3개월 캡스톤 프로젝트 | 팀원 3명',
+                shortDesc: 'QGIS와 R 통계를 활용하여 반달가슴곰의 잠재 서식지를 모델링하고 최적의 생태 통로를 제안했습니다.',
+                bg: '지리산 국립공원을 관통하는 도로 건설로 인해 반달가슴곰의 로드킬이 증가하고 서식지가 단절되는 문제가 발생했습니다. 단순한 육안 관찰이 아닌, 객관적인 공간 데이터를 기반으로 곰들이 안전하게 이동할 수 있는 "생태 통로"의 최적 입지를 과학적으로 증명해보고 싶어 이 프로젝트를 기획했습니다.',
+                story: '가장 큰 난관은 데이터 수집이었습니다. 국립공원공단에서 제공하는 곰의 출현 좌표 데이터는 보안상 정밀도가 낮았습니다. 이를 보완하기 위해 곰의 식성, 경사도 선호도, 수계와의 거리 등 문헌 자료를 바탕으로 가중치를 설정하는 AHP(계층분석적 의사결정) 기법을 도입했습니다.\n\n수집된 고도, 식생, 수계 지도를 QGIS에 레이어로 올리고, R 프로그램으로 로지스틱 회귀분석을 돌려 서식지 적합성 지수(HSI) 지도를 도출했습니다. 최종적으로 로드킬 다발 구역과 HSI 지도를 겹쳐 분석하여, 기존 도로 계획을 우회하거나 생태 통로를 반드시 설치해야 하는 3개의 핫스팟을 제안할 수 있었습니다.',
+                tech: ['QGIS', 'R (공간통계)', 'AHP 분석기법'],
+                lesson: '전국 산림데이터 분석 경진대회 대상 수상. 데이터를 지도 위에 시각화하는 순간 막연했던 가설이 설득력 있는 정책 제안서로 바뀌는 경험을 했습니다.'
+            },
+            {
+                id: 'p2',
+                title: 'IoT 기반 스마트 양묘 환경 자동 제어 시스템',
+                tag: '스마트임업/IoT',
+                image: 'https://images.unsplash.com/photo-1592982537447-6f296b01438a?auto=format&fit=crop&q=80&w=800',
+                info: '6개월 졸업작품 | 팀원 4명',
+                shortDesc: '온습도 센서로 데이터를 수집하고 자동으로 관수하는 아두이노 기반 양묘장 제어 시스템입니다.',
+                bg: '어린 묘목을 키우는 양묘장에서는 여름철 폭염이나 건조주의보 때 관리자가 24시간 상주하며 물을 줘야 하는 고충이 있습니다. 농촌 인구가 감소하는 상황에서, 센서와 모터를 활용해 관리자의 스마트폰으로 원격 제어가 가능한 저비용 자동화 시스템을 만들고자 했습니다.',
+                story: '개발 초기, 온습도 센서와 토양 수분 센서를 아두이노 메가 보드에 연결하여 코딩하는 것은 수월했습니다. 하지만 실제 온실에 테스트 베드를 구축했을 때 문제가 발생했습니다. 강한 직사광선 때문에 센서가 오작동하고, 급수 펌프의 수압 조절이 어려워 묘목이 쓰러지는 일이 잦았습니다.\n\n이를 해결하기 위해 센서에 3D 프린터로 차광 케이스를 제작해 씌우고, 릴레이 모듈을 활용해 급수 펌프의 작동 시간을 1분 단위로 세밀하게 튜닝하는 알고리즘을 C++로 다시 작성했습니다. 데이터는 AWS IoT Core를 통해 웹 대시보드로 실시간 전송되도록 구축하여 원격 모니터링을 완성했습니다.',
+                tech: ['Arduino', 'C++', 'AWS IoT', '3D Modeling'],
+                lesson: '양묘장 자동화 기술 실용신안 특허 출원 진행. 책상 위의 코드가 실제 현장의 하드웨어로 동작할 때 발생하는 변수와 디버깅 과정을 깊게 배웠습니다.'
+            },
+            {
+                id: 'p3',
+                title: '딥러닝 기반 소나무재선충 의심목 자동 판독 AI',
+                tag: 'AI/컴퓨터비전',
+                image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800',
+                info: '4개월 학부연구생 | 개인 프로젝트',
+                shortDesc: '산림 드론 영상에서 소나무재선충 감염 의심목을 92% 정확도로 탐지해내는 YOLOv8 모델 개발.',
+                bg: '소나무재선충병은 치명적이지만, 감염된 나무(고사목)를 사람이 일일이 산에 올라가 찾거나 드론 영상을 육안으로 확인하는 데 엄청난 인력과 시간이 소모됩니다. AI 비전 기술을 활용해 이 과정을 자동화하면 확산을 초기에 막을 수 있을 거라 생각했습니다.',
+                story: '가장 먼저 한 일은 한국임업진흥원의 공공데이터포털에서 수만 장의 산림 항공 이미지를 다운로드하는 것이었습니다. 갈색으로 변한 고사목에 Bounding Box를 치는 데이터 라벨링 작업만 한 달이 걸렸습니다.\n\n초기 모델로 Faster R-CNN을 사용했지만 속도가 느렸습니다. 이를 최신 알고리즘인 YOLOv8로 교체하고, 가을철 단풍나무를 고사목으로 오인하는 문제를 해결하기 위해 이미지 색상 채널(식생 지수 NDVI)을 결합하여 학습시켰습니다. 그 결과 92%의 탐지 정확도(mAP)를 달성했습니다.',
+                tech: ['Python', 'PyTorch', 'YOLOv8', 'OpenCV'],
+                lesson: '한국임업진흥원 R&D 인턴십 합격. 국가 행동계획에 명시된 "인공지능 혁신 생태계"의 중요성을 직접 코드로 구현하며 체감했습니다.'
+            },
+            {
+                id: 'p4',
+                title: '유휴 산림 활용 자발적 탄소 상쇄 사업 기획안',
+                tag: '정책/기획안',
+                image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800',
+                info: '1학기 프로젝트 | 팀원 2명',
+                shortDesc: '진주시 인근 유휴지를 분석하여 탄소 흡수원 증진 모델(신규조림)을 기획하고 연간 예상 수익을 분석한 리포트.',
+                bg: 'ESG 경영이 화두가 되면서 기업들이 탄소 배출권을 확보하려 노력하고 있습니다. 하지만 국내에는 대규모 조림지가 부족합니다. 이에 착안하여, 지역 사회에 방치된 유휴 산림 부지를 기업의 ESG 투자와 연결하는 "자발적 탄소 상쇄" 모델을 직접 기획해보고 싶었습니다.',
+                story: '진주시청 산림과를 직접 방문하여 시유지 중 임상이 불량한 유휴지 데이터를 확보했습니다. 현장 답사를 통해 토양 적합성을 파악하고 탄소 흡수량이 높은 수종(백합나무, 낙엽송)을 조림하는 시나리오를 세웠습니다.\n\n이후 산림청의 탄소회계표준 가이드라인을 바탕으로 30년간의 연간 탄소 흡수량을 엑셀로 모델링했습니다. 초기 조림 비용, 유지 관리비, 예상 탄소 크레딧 판매 수익을 계산해 IRR(내부수익률)을 도출해낸 재무 모델링이 이 프로젝트의 핵심이었습니다.',
+                tech: ['탄소회계표준', 'Excel (재무모델링)', 'QGIS'],
+                lesson: '수업에서 배운 산림생태학 지식이 기업의 재무제표와 어떻게 연결될 수 있는지(자연자본의 경제적 가치) 깨달았습니다.'
+            },
+            {
+                id: 'p5',
+                title: '기후 위기 대응형 미세먼지 저감 도시숲 설계',
+                tag: '조경/디자인',
+                image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&q=80&w=800',
+                info: '2개월 실습 | 개인 프로젝트',
+                shortDesc: '도심지 폐선 부지를 활용하여 바람길 분석 및 미세먼지 저감 수종을 복합적으로 배치한 조경 설계 포트폴리오.',
+                bg: '단순히 보기 좋은 공원이 아니라, 환경 공학적으로 기능하는 "스마트 도시숲"을 설계하고 싶었습니다. 도심 속 버려진 철도 폐선 부지를 대상지로 선정해, 도시의 미세먼지를 흡착하고 열섬 현상을 식히는 솔루션을 제안했습니다.',
+                story: '디자인 전, ENVI-met 기후 시뮬레이션 프로그램을 활용해 대상지의 풍향과 풍속을 먼저 분석했습니다. 차가운 바람이 도심으로 유입되는 통로(바람길)를 막지 않도록 키가 큰 나무와 작은 나무를 다층 구조로 입체적으로 배치하는 데 공을 들였습니다.\n\n잎의 표면적이 넓어 미세먼지 흡착력이 뛰어난 느티나무와 상록수인 소나무를 주 수종으로 선정하고, AutoCAD로 평면도를 그린 뒤 SketchUp으로 3D 조감도를 완성했습니다. 시각적인 아름다움과 데이터 기반의 환경 기능을 결합한 결과물입니다.',
+                tech: ['AutoCAD', 'SketchUp', 'ENVI-met', 'Photoshop'],
+                lesson: '대한민국 조경설계 공모전 입선. 식물의 생태적 특성을 디자인의 근거로 활용하는 "데이터 기반 설계"의 중요성을 배웠습니다.'
+            },
+            {
+                id: 'p6',
+                title: '국산 낙엽송 활용 교차적층목재(CLT) 강도 분석',
+                tag: '임산공학/자원',
+                image: 'https://images.unsplash.com/photo-1587391136450-9ec87db8778f?auto=format&fit=crop&q=80&w=800',
+                info: '1년 연구참여 | 팀원 3명',
+                shortDesc: '국산 목재의 건축 자재 활용도를 높이기 위해, CLT 패널을 제작하고 만능재료시험기(UTM)로 휨 강도를 분석.',
+                bg: '전 세계적으로 콘크리트를 대체할 친환경 고층 목조 건축(CLT)이 트렌드지만, 한국은 목재 자급률이 15%에 불과합니다. 국산 낙엽송으로도 튼튼한 CLT 패널을 만들 수 있다는 것을 공학적으로 증명하여 국산 목재의 부가가치를 높이고자 실험을 기획했습니다.',
+                story: '실험실에서 직접 낙엽송 제재목을 십자(교차) 방향으로 층층이 접착하여 3겹, 5겹의 소형 CLT 패널을 수십 개 제작했습니다. 가장 어려웠던 부분은 접착 과정에서 일정한 압력을 가해 박리 현상을 막는 것이었습니다.\n\n제작된 샘플을 만능재료시험기(UTM)에 넣고 부서질 때까지 압력을 가해 휨 강도와 압축 강도 데이터를 수집했습니다. 수집된 수백 개의 파괴 하중 데이터를 SPSS 통계 프로그램으로 분석한 결과, 수입산 소나무 CLT와 비교해 구조용 자재로서 손색없는 강도를 지녔다는 유의미한 결론을 도출했습니다.',
+                tech: ['UTM 장비 운용', 'SPSS (데이터분석)', '목재 접착 공정'],
+                lesson: '한국목재공학회 학부생 우수 논문상 수상. 수많은 실패와 반복 실험 끝에 얻어낸 숫자가 산업의 판도를 바꿀 근거가 됨을 실감했습니다.'
+            }
+        ];
+
+        let currentMajor = 'resource';
+
+        function switchNav(viewId) {
+            ['home', 'detail', 'policy', 'guide', 'portfolio', 'portfolio-detail'].forEach(id => {
+                const el = document.getElementById(`view-${id}`);
+                if(el) el.classList.add('hidden');
+            });
+
+            const targetEl = document.getElementById(`view-${viewId}`);
+            if(targetEl) targetEl.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-text-main', 'font-extrabold');
+                link.classList.add('hover:text-text-main');
+            });
+            const activeNav = document.getElementById(`nav-${viewId}`);
+            if(activeNav) {
+                activeNav.classList.add('text-text-main', 'font-extrabold');
+                activeNav.classList.remove('hover:text-text-main');
+            }
+        }
+
+        function switchMajorTab(major, btnElement) {
+            currentMajor = major;
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active', 'active-blue'));
+            if(major === 'resource') btnElement.classList.add('active');
+            else btnElement.classList.add('active-blue');
+
+            const container = document.getElementById('job-list-container');
+            container.style.opacity = '0';
+            setTimeout(() => {
+                renderJobList(major);
+                container.style.opacity = '1';
+                container.style.transition = 'opacity 0.3s ease';
+            }, 150);
+        }
+
+        function renderJobList(major) {
+            const container = document.getElementById('job-list-container');
+            container.innerHTML = '';
+            
+            const jobs = jobsData[major];
+            const badgeColor = major === 'resource' ? 'bg-primary-50 text-primary-700 border-primary-100' : 'bg-secondary-50 text-secondary-700 border-secondary-100';
+
+            jobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'web-card p-6 flex flex-col h-full';
+                card.onclick = () => showJobDetail(job.id, major);
+                
+                card.innerHTML = `
+                    <div class="mb-4">
+                        <span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded border ${badgeColor} mb-3">${job.category}</span>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-3xl">${job.icon}</span>
+                            <h3 class="text-xl font-bold text-text-main leading-tight">${job.title}</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-text-sub flex-grow leading-relaxed mb-6">${job.desc}</p>
+                    <div class="mt-auto border-t border-surface-100 pt-4 text-xs font-medium text-text-light flex justify-between items-center">
+                        <span>커리큘럼 및 자격증 보기</span>
+                        <span>→</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showJobDetail(jobId, major) {
+            const job = jobsData[major].find(j => j.id === jobId);
+            if(!job) return;
+
+            ['home', 'guide', 'portfolio', 'portfolio-detail', 'policy'].forEach(id => {
+                const el = document.getElementById(`view-${id}`);
+                if(el) el.classList.add('hidden');
+            });
+            
+            document.getElementById('view-detail').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const colorPrefix = major === 'resource' ? 'primary' : 'secondary';
+
+            // Header
+            document.getElementById('detail-header').innerHTML = `
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="text-5xl">${job.icon}</span>
+                    <div>
+                        <span class="text-sm font-semibold text-${colorPrefix}-600 mb-1 block">${job.category}</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-text-main">${job.title}</h2>
+                    </div>
+                </div>
+                <p class="text-lg text-text-sub max-w-2xl mt-4 leading-relaxed">${job.desc}</p>
+            `;
+
+            // Timeline (새로운 자격증 뱃지 UI 적용)
+            const timelineContainer = document.getElementById('detail-timeline');
+            timelineContainer.innerHTML = '';
+            job.timeline.forEach((item, index) => {
+                const dotColor = `border-${colorPrefix}-500 bg-white`;
+                
+                // 자격증 추천 배지 렌더링 (멘토링 내용 분리)
+                const certBadgeHTML = item.cert ? `
+                    <div class="flex items-center gap-2 mb-4 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-lg shadow-sm">
+                        <span class="text-amber-600 font-extrabold text-sm flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            목표 자격증
+                        </span>
+                        <span class="text-sm font-bold text-text-main">${item.cert}</span>
+                    </div>
+                ` : '';
+
+                timelineContainer.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="timeline-dot ${dotColor}"></div>
+                        <div class="bg-white border border-surface-200 rounded-lg p-6 shadow-sm hover:border-${colorPrefix}-300 transition-colors">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-sm font-extrabold text-${colorPrefix}-700 bg-${colorPrefix}-50 px-3 py-1 rounded-md border border-${colorPrefix}-200">${item.year}</span>
+                                <h4 class="text-xl font-bold text-text-main">${item.title}</h4>
+                            </div>
+                            
+                            ${certBadgeHTML}
+
+                            <div class="bg-surface-50 p-5 rounded-lg text-[15px] text-text-main leading-relaxed border border-surface-100 whitespace-pre-line">
+                                ${item.desc}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Policy Section
+            const policySection = document.getElementById('detail-policy-section');
+            if (job.policyId && policiesData[job.policyId]) {
+                const policy = policiesData[job.policyId];
+                document.getElementById('detail-policy-content').innerHTML = `
+                    <div class="policy-badge bg-white p-4 rounded-lg shadow-sm border border-policy-200 flex items-start gap-4" onclick="showPolicyDetail('${job.policyId}')">
+                        <div class="text-3xl bg-policy-50 p-2 rounded-lg border border-policy-100">${policy.icon || '🇰🇷'}</div>
+                        <div>
+                            <h5 class="font-bold text-text-main mb-1">${policy.title}</h5>
+                            <p class="text-xs text-text-sub line-clamp-2">${policy.desc}</p>
+                            <span class="inline-block mt-2 text-xs font-bold text-policy-600">자세히 보기 →</span>
+                        </div>
+                    </div>
+                `;
+                policySection.classList.remove('hidden');
+            } else {
+                policySection.classList.add('hidden');
+            }
+
+            // Skills
+            const skillsContainer = document.getElementById('detail-skills');
+            skillsContainer.innerHTML = '';
+            job.skills.forEach(skill => {
+                skillsContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-text-sub">${skill.name}</span><span class="text-${colorPrefix}-600">${skill.percent}%</span>
+                        </div>
+                        <div class="h-2 w-full bg-surface-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-${colorPrefix}-500 rounded-full skill-bar-fill" style="width: 0%" data-target="${skill.percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            setTimeout(() => {
+                document.querySelectorAll('.skill-bar-fill').forEach(bar => bar.style.width = bar.getAttribute('data-target'));
+            }, 100);
+
+            // Certs
+            const certsContainer = document.getElementById('detail-certs');
+            certsContainer.innerHTML = '';
+            job.certs.forEach(cert => {
+                certsContainer.innerHTML += `<li class="flex items-center gap-2 text-sm text-text-sub"><span class="text-${colorPrefix}-500 text-lg">•</span> ${cert}</li>`;
+            });
+        }
+
+        function showPolicyDetail(policyId) {
+            const policy = policiesData[policyId];
+            if(!policy) return;
+
+            document.getElementById('view-detail').classList.add('hidden');
+            document.getElementById('view-policy').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('policy-title').innerText = policy.title;
+            document.getElementById('policy-desc').innerText = policy.desc;
+            document.getElementById('policy-apply').innerText = policy.forestApply;
+        }
+
+        function renderPortfolios() {
+            const container = document.getElementById('portfolio-list-container');
+            container.innerHTML = '';
+            
+            portfoliosData.forEach(pf => {
+                const card = document.createElement('div');
+                card.className = 'web-card flex flex-col h-full overflow-hidden group';
+                card.onclick = () => showPortfolioDetail(pf.id);
+                
+                card.innerHTML = `
+                    <div class="aspect-video bg-surface-100 relative overflow-hidden">
+                        <img src="${pf.image}" alt="${pf.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://dummyimage.com/800x450/cbd5e1/0f172a&text=Image+Not+Found'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="inline-block text-[11px] font-bold text-text-main bg-surface-100 px-2.5 py-1 rounded border border-surface-200">${pf.tag}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-text-main mb-3 leading-tight group-hover:text-primary-600 transition-colors">${pf.title}</h3>
+                        <p class="text-sm text-text-sub leading-relaxed mb-6">${pf.shortDesc}</p>
+                        <div class="mt-auto pt-4 text-xs font-bold text-primary-600 flex items-center justify-end">
+                            프로젝트 스토리 읽기 →
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showPortfolioDetail(id) {
+            const pf = portfoliosData.find(p => p.id === id);
+            if(!pf) return;
+
+            switchNav('portfolio-detail');
+            
+            document.getElementById('pf-detail-img').src = pf.image;
+            document.getElementById('pf-detail-tag').innerText = pf.tag;
+            document.getElementById('pf-detail-title').innerText = pf.title;
+            document.getElementById('pf-detail-info').innerText = pf.info;
+            
+            document.getElementById('pf-detail-bg').innerText = pf.bg;
+            document.getElementById('pf-detail-story').innerText = pf.story;
+            document.getElementById('pf-detail-lesson').innerText = pf.lesson;
+
+            const techContainer = document.getElementById('pf-detail-tech');
+            techContainer.innerHTML = '';
+            pf.tech.forEach(t => {
+                techContainer.innerHTML += `<span class="px-3 py-1.5 bg-surface-100 text-text-main text-sm font-semibold rounded-md border border-surface-200 shadow-sm">${t}</span>`;
+            });
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderJobList('resource');
+            renderPortfolios();
+        });
+
+    </script>
+</body>
+</html>
